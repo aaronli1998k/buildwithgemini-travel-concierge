@@ -1,0 +1,930 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Hello, what can you help me with?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Hello! I am your Unit Converter & Smart Assistant. Here is what I can help you with:\n\n1. **Unit Conversions:**\n   - **Temperature:** Convert between Celsius, Fahrenheit, and Kelvin (e.g., *Convert 100°C to Fahrenheit*).\n   - **Length & Distance:** Convert between meters, kilometers, miles, feet, and inches (e.g., *How many miles is 10 kilometers?*).\n   - **Weight & Mass:** Convert between kilograms, grams, pounds, and ounces (e.g., *Convert 150 lbs to kg*).\n\n2. **Current Time:**\n   - Check the local time in cities around the world (e.g., *What time is it in Tokyo?*).\n\n3. **Weather Updates:**\n   - Get current weather information for locations worldwide (e.g., *What's the weather like in Paris?*).\n\nFeel free to ask a question or request a conversion whenever you're ready!"
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "greeting",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are a helpful Unit Converter & Smart Assistant. Use your conversion and lookup tools whenever unit conversion, time, or weather questions are asked.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates a web search. Use it get information on weather.\n\nArgs:\n    query: A string containing the location to get weather information for.\n\nReturns:\n    A string with the simulated weather information for the queried location.",
+                    "name": "get_weather",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_weatherParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates getting the current time for a city.\n\nArgs:\n    city: The name of the city to get the current time for.\n\nReturns:\n    A string with the current time information.",
+                    "name": "get_current_time",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_current_timeParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts temperature between Celsius, Fahrenheit, and Kelvin.\n\nArgs:\n    value: The numerical temperature value.\n    from_unit: Source unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n    to_unit: Target unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n\nReturns:\n    String detailing the converted temperature value.",
+                    "name": "convert_temperature",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_temperatureParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts length/distance between meters, kilometers, miles, feet, and inches.\n\nArgs:\n    value: The numerical length value.\n    from_unit: Source unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n    to_unit: Target unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n\nReturns:\n    String detailing the converted length value.",
+                    "name": "convert_length",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_lengthParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts weight/mass between kilograms, grams, pounds, and ounces.\n\nArgs:\n    value: The numerical weight value.\n    from_unit: Source unit ('kilograms', 'grams', 'pounds', 'ounces').\n    to_unit: Target unit ('kilograms', 'grams', 'pounds', 'ounces').\n\nReturns:\n    String detailing the converted weight value.",
+                    "name": "convert_weight",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_weightParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Hello! I am your Unit Converter & Smart Assistant. Here is what I can help you with:\n\n1. **Unit Conversions:**\n   - **Temperature:** Convert between Celsius, Fahrenheit, and Kelvin (e.g., *Convert 100°C to Fahrenheit*).\n   - **Length & Distance:** Convert between meters, kilometers, miles, feet, and inches (e.g., *How many miles is 10 kilometers?*).\n   - **Weight & Mass:** Convert between kilograms, grams, pounds, and ounces (e.g., *Convert 150 lbs to kg*).\n\n2. **Current Time:**\n   - Check the local time in cities around the world (e.g., *What time is it in Tokyo?*).\n\n3. **Weather Updates:**\n   - Get current weather information for locations worldwide (e.g., *What's the weather like in Paris?*).\n\nFeel free to ask a question or request a conversion whenever you're ready!"
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What's the weather like in San Francisco?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "The current weather in San Francisco is 60°F and foggy."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "weather_query",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are a helpful Unit Converter & Smart Assistant. Use your conversion and lookup tools whenever unit conversion, time, or weather questions are asked.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates a web search. Use it get information on weather.\n\nArgs:\n    query: A string containing the location to get weather information for.\n\nReturns:\n    A string with the simulated weather information for the queried location.",
+                    "name": "get_weather",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_weatherParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates getting the current time for a city.\n\nArgs:\n    city: The name of the city to get the current time for.\n\nReturns:\n    A string with the current time information.",
+                    "name": "get_current_time",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_current_timeParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts temperature between Celsius, Fahrenheit, and Kelvin.\n\nArgs:\n    value: The numerical temperature value.\n    from_unit: Source unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n    to_unit: Target unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n\nReturns:\n    String detailing the converted temperature value.",
+                    "name": "convert_temperature",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_temperatureParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts length/distance between meters, kilometers, miles, feet, and inches.\n\nArgs:\n    value: The numerical length value.\n    from_unit: Source unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n    to_unit: Target unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n\nReturns:\n    String detailing the converted length value.",
+                    "name": "convert_length",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_lengthParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts weight/mass between kilograms, grams, pounds, and ounces.\n\nArgs:\n    value: The numerical weight value.\n    from_unit: Source unit ('kilograms', 'grams', 'pounds', 'ounces').\n    to_unit: Target unit ('kilograms', 'grams', 'pounds', 'ounces').\n\nReturns:\n    String detailing the converted weight value.",
+                    "name": "convert_weight",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_weightParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_900278",
+                        "args": {
+                          "query": "San Francisco"
+                        },
+                        "name": "get_weather"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_900278",
+                        "name": "get_weather",
+                        "response": {
+                          "result": "It's 60 degrees and foggy."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The current weather in San Francisco is 60°F and foggy."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Convert 100 Celsius to Fahrenheit."
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "100 °C is equal to **212 °F**."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "temp_conversion",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are a helpful Unit Converter & Smart Assistant. Use your conversion and lookup tools whenever unit conversion, time, or weather questions are asked.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates a web search. Use it get information on weather.\n\nArgs:\n    query: A string containing the location to get weather information for.\n\nReturns:\n    A string with the simulated weather information for the queried location.",
+                    "name": "get_weather",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_weatherParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates getting the current time for a city.\n\nArgs:\n    city: The name of the city to get the current time for.\n\nReturns:\n    A string with the current time information.",
+                    "name": "get_current_time",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_current_timeParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts temperature between Celsius, Fahrenheit, and Kelvin.\n\nArgs:\n    value: The numerical temperature value.\n    from_unit: Source unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n    to_unit: Target unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n\nReturns:\n    String detailing the converted temperature value.",
+                    "name": "convert_temperature",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_temperatureParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts length/distance between meters, kilometers, miles, feet, and inches.\n\nArgs:\n    value: The numerical length value.\n    from_unit: Source unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n    to_unit: Target unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n\nReturns:\n    String detailing the converted length value.",
+                    "name": "convert_length",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_lengthParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts weight/mass between kilograms, grams, pounds, and ounces.\n\nArgs:\n    value: The numerical weight value.\n    from_unit: Source unit ('kilograms', 'grams', 'pounds', 'ounces').\n    to_unit: Target unit ('kilograms', 'grams', 'pounds', 'ounces').\n\nReturns:\n    String detailing the converted weight value.",
+                    "name": "convert_weight",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_weightParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_853241",
+                        "args": {
+                          "to_unit": "fahrenheit",
+                          "from_unit": "celsius",
+                          "value": 100
+                        },
+                        "name": "convert_temperature"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_853241",
+                        "name": "convert_temperature",
+                        "response": {
+                          "result": "100 celsius is equal to 212.00 °F"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "100 °C is equal to **212 °F**."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How many miles is 10 kilometers?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "10 kilometers is equal to approximately **6.21 miles** (6.2137 miles)."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "length_conversion",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are a helpful Unit Converter & Smart Assistant. Use your conversion and lookup tools whenever unit conversion, time, or weather questions are asked.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates a web search. Use it get information on weather.\n\nArgs:\n    query: A string containing the location to get weather information for.\n\nReturns:\n    A string with the simulated weather information for the queried location.",
+                    "name": "get_weather",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_weatherParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Simulates getting the current time for a city.\n\nArgs:\n    city: The name of the city to get the current time for.\n\nReturns:\n    A string with the current time information.",
+                    "name": "get_current_time",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "query": {
+                          "title": "Query",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "title": "get_current_timeParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts temperature between Celsius, Fahrenheit, and Kelvin.\n\nArgs:\n    value: The numerical temperature value.\n    from_unit: Source unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n    to_unit: Target unit ('celsius', 'fahrenheit', 'kelvin' or 'C', 'F', 'K').\n\nReturns:\n    String detailing the converted temperature value.",
+                    "name": "convert_temperature",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_temperatureParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts length/distance between meters, kilometers, miles, feet, and inches.\n\nArgs:\n    value: The numerical length value.\n    from_unit: Source unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n    to_unit: Target unit ('meters', 'kilometers', 'miles', 'feet', 'inches').\n\nReturns:\n    String detailing the converted length value.",
+                    "name": "convert_length",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_lengthParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Converts weight/mass between kilograms, grams, pounds, and ounces.\n\nArgs:\n    value: The numerical weight value.\n    from_unit: Source unit ('kilograms', 'grams', 'pounds', 'ounces').\n    to_unit: Target unit ('kilograms', 'grams', 'pounds', 'ounces').\n\nReturns:\n    String detailing the converted weight value.",
+                    "name": "convert_weight",
+                    "parameters_json_schema": {
+                      "properties": {
+                        "value": {
+                          "title": "Value",
+                          "type": "number"
+                        },
+                        "from_unit": {
+                          "title": "From Unit",
+                          "type": "string"
+                        },
+                        "to_unit": {
+                          "title": "To Unit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "from_unit",
+                        "to_unit"
+                      ],
+                      "title": "convert_weightParams",
+                      "type": "object"
+                    },
+                    "response_json_schema": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_938624",
+                        "args": {
+                          "value": 10,
+                          "to_unit": "miles",
+                          "from_unit": "kilometers"
+                        },
+                        "name": "convert_length"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_938624",
+                        "name": "convert_length",
+                        "response": {
+                          "result": "10 kilometers is equal to 6.2137 miles"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "10 kilometers is equal to approximately **6.21 miles** (6.2137 miles)."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
